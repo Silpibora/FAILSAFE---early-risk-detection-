@@ -1,13 +1,91 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* ── CSS Variables ─────────────────────────────────────────────────────── */
+:root {
+  --clr-bg:          #f5f7fb;
+  --clr-surface:     #ffffff;
+  --clr-surface-2:   #eef1f8;
+  --clr-border:      #e2e8f4;
+
+  --clr-primary:     #4f46e5;
+  --clr-primary-lt:  #ede9fe;
+  --clr-primary-dk:  #3730a3;
+
+  --clr-critical:    #dc2626;
+  --clr-critical-lt: #fee2e2;
+  --clr-high:        #ea580c;
+  --clr-high-lt:     #ffedd5;
+  --clr-moderate:    #ca8a04;
+  --clr-moderate-lt: #fef9c3;
+  --clr-low:         #16a34a;
+  --clr-low-lt:      #dcfce7;
+
+  --clr-text:        #0f172a;
+  --clr-text-muted:  #64748b;
+  --clr-text-faint:  #94a3b8;
+
+  --radius-sm: 8px;
+  --radius:    14px;
+  --radius-lg: 20px;
+
+  --shadow-sm: 0 1px 3px rgba(15,23,42,.06), 0 1px 2px rgba(15,23,42,.04);
+  --shadow:    0 4px 16px rgba(15,23,42,.08), 0 1px 4px rgba(15,23,42,.05);
+  --shadow-lg: 0 12px 40px rgba(15,23,42,.12), 0 4px 12px rgba(15,23,42,.06);
+
+  --transition: 0.2s cubic-bezier(0.4,0,0.2,1);
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* ── Reset ─────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+  background: var(--clr-bg);
+  color: var(--clr-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--clr-border); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--clr-text-faint); }
+
+/* ── Utility classes ────────────────────────────────────────────────────── */
+.card {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.badge-critical { background: var(--clr-critical-lt); color: var(--clr-critical); }
+.badge-high     { background: var(--clr-high-lt);     color: var(--clr-high); }
+.badge-moderate { background: var(--clr-moderate-lt); color: var(--clr-moderate); }
+.badge-low      { background: var(--clr-low-lt);      color: var(--clr-low); }
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  outline: none;
+  transition: var(--transition);
 }
